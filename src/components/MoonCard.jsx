@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import React from 'react'
 
 import { GameContext } from '../store/GameContext'
@@ -14,16 +14,20 @@ export const MoonCard = ({ card }) => {
 
 	const { id, talent, terms, count, intervals } = mooncard
 
+	const attemptShownAt = useRef(0)
 
-	const handleFlip = () => {
+	const handleFlip = (event) => {
 		// The creation preview can flip, but it never counts as a turn
 		if (!card && isFlipped) return
+		// A rapid click can't complete the card before "Attempt?" has been seen
+		if (clicks === 3 && event.timeStamp - attemptShownAt.current < 500) return
 		setClicks(clicks + 1)
 		if (gameStarted && !isFlipped && clicks === 1) {
 			setFlipped(true)
 		}
 		if (clicks === 2) {
 			setNextClass('next')
+			attemptShownAt.current = event.timeStamp
 			setClicks(clicks + 1)
 		}
 		if (clicks === 3) {
