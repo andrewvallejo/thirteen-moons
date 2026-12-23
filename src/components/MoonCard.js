@@ -14,7 +14,7 @@ export const MoonCard = ({ card }) => {
 	const [nextClass, setNextClass] = useState('next hidden')
 	const mooncard = card || creationCard
 
-	const { code, talent, terms, count, intervals } = mooncard
+	const { id, talent, terms, count, intervals } = mooncard
 
 	let location = useLocation().pathname
 	const navigate = useNavigate()
@@ -50,7 +50,7 @@ export const MoonCard = ({ card }) => {
 	}
 
 	return (
-		<article className='card' key={code} id={code} onClick={handleFlip}>
+		<article className='card' key={id} id={id} onClick={handleFlip}>
 			<div className={`card-container ${isFlipped && 'flipped'}`}>
 				<div>
 					<ul className='card-contents'>

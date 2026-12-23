@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { GameContext } from '../store/GameContext'
 
 const initialState = {
-	code: '',
+	id: '',
 	talent: '',
 	terms: '',
 	count: '',

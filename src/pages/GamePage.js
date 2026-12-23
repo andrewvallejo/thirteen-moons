@@ -19,6 +19,7 @@ export const GamePage = () => {
 						const shuffledDeck = shuffleDeck(deck)
 						const hand = drawHand(shuffledDeck)
 						dispatch({type: 'SET_HAND', hand})
+						dispatch({type: 'SET_GAME', gameStarted: true})
 					})
 					.catch((error) => {
 						console.log(error)
@@ -30,7 +31,7 @@ export const GamePage = () => {
 
 	const quote = 'Choose your destiny, child'
 
-	const cards = hand.map((card) => <MoonCard key={card.code} card={card} />)
+	const cards = hand.map((card) => <MoonCard key={card.id} card={card} />)
 
 	return (
 		<main className='game-page'>
