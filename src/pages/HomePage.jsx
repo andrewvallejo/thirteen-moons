@@ -5,7 +5,8 @@ import { GameContext } from '../store/GameContext'
 
 export const HomePage = () => {
 	const { state: { hand, level }, dispatch } = useContext(GameContext)
-	const hasGame = hand.length > 0
+	const isFinished = level > 13
+	const hasGame = hand.length > 0 || isFinished
 	const quote = 'Choose your destiny, child'
 	return (
 		<main className='home-page'>
@@ -15,7 +16,7 @@ export const HomePage = () => {
 			<section className='main-section'>
 				{hasGame && (
 					<Link className='continue-game button' to={`/lunares/${level}`}>
-						Continue game
+						{isFinished ? 'View finished game' : 'Continue game'}
 					</Link>
 				)}
 				<Link className='view-game button' to='/lunares/1' onClick={() => dispatch({ type: 'RESET_GAME' })}>
