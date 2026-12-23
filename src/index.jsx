@@ -1,7 +1,7 @@
 import './styles/styles.scss'
 
 import React, { useReducer } from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
 
 import { CollectionPage } from './pages/CollectionsPage'
@@ -41,4 +41,4 @@ const App = () => {
 	)
 }
 
-ReactDOM.render(<App />, document.getElementById('root'))
+createRoot(document.getElementById('root')).render(<App />)

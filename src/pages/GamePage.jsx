@@ -13,9 +13,12 @@ export const GamePage = () => {
 
 	useEffect(
 		() => {
+			// React 18+ runs effects twice in development, so only the latest fetch deals a hand
+			let ignore = false
 			if (!gameStarted) {
 				fetchDeck()
 					.then((deck) => {
+						if (ignore) return
 						const shuffledDeck = shuffleDeck(deck)
 						const hand = drawHand(shuffledDeck)
 						dispatch({type: 'SET_HAND', hand})
@@ -24,6 +27,9 @@ export const GamePage = () => {
 					.catch((error) => {
 						console.log(error)
 					})
+			}
+			return () => {
+				ignore = true
 			}
 		},
 		[gameStarted, dispatch]
