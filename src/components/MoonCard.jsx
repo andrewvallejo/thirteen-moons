@@ -5,8 +5,8 @@ import { GameContext } from '../store/GameContext'
 import { discardFour, drawHand, randomCover } from '../utility/util'
 
 export const MoonCard = ({ card }) => {
-	const { state: { creationCard, deck, gameStarted, level }, dispatch } = useContext(GameContext)
-	const [isFlipped, setFlipped] = useState(!gameStarted)
+	const { state: { creationCard, deck, level }, dispatch } = useContext(GameContext)
+	const [isFlipped, setFlipped] = useState(!card)
 	const [clicks, setClicks] = useState(0)
 
 	const [nextClass, setNextClass] = useState('next hidden')
@@ -17,12 +17,12 @@ export const MoonCard = ({ card }) => {
 	const attemptShownAt = useRef(0)
 
 	const handleFlip = (event) => {
-		// The creation preview can flip, but it never counts as a turn
-		if (!card && isFlipped) return
+		// The creation preview is always face up and never counts as a turn
+		if (!card) return
 		// A rapid click can't complete the card before "Attempt?" has been seen
 		if (clicks === 3 && event.timeStamp - attemptShownAt.current < 500) return
 		setClicks(clicks + 1)
-		if (gameStarted && !isFlipped && clicks === 1) {
+		if (!isFlipped && clicks === 1) {
 			setFlipped(true)
 		}
 		if (clicks === 2) {

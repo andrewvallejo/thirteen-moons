@@ -1,6 +1,6 @@
 import './styles/styles.scss'
 
-import React, { useReducer } from 'react'
+import React, { useEffect, useReducer } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
 
@@ -10,9 +10,9 @@ import { GamePage } from './pages/GamePage'
 import { HomePage } from './pages/HomePage'
 import { GameContext } from './store/GameContext'
 import { reducer } from './store/reducer'
+import { loadGame, saveGame } from './utility/savedGame'
 
 const initialState = {
-	gameStarted: false,
 	creationCard: [],
 	deck: [],
 	hand: [],
@@ -21,7 +21,15 @@ const initialState = {
 }
 
 const App = () => {
-	const [state, dispatch] = useReducer(reducer, initialState)
+	const [state, dispatch] = useReducer(reducer, initialState, (state) => ({ ...state, ...loadGame() }))
+	const { deck, hand, level } = state
+
+	useEffect(
+		() => {
+			saveGame({ deck, hand, level })
+		},
+		[deck, hand, level]
+	)
 
 	return (
 		<Router>

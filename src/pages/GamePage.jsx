@@ -14,9 +14,11 @@ export const GamePage = () => {
 	const [hasError, setError] = useState(false)
 	const [tries, setTries] = useState(1)
 	const navigate = useNavigate()
+	const needsDeal = !hand.length && level <= 13
 
 	useEffect(
 		() => {
+			if (!needsDeal) return
 			// React 18+ runs effects twice in development, so only the latest fetch deals a hand
 			let ignore = false
 			fetchDeck()
@@ -26,7 +28,6 @@ export const GamePage = () => {
 					const hand = drawHand(shuffledDeck)
 					dispatch({type: 'SET_HAND', hand})
 					dispatch({type: 'SET_DECK', deck: discardFour(shuffledDeck, hand)})
-					dispatch({type: 'SET_GAME', gameStarted: true})
 				})
 				.catch((error) => {
 					console.log(error)
@@ -34,13 +35,12 @@ export const GamePage = () => {
 				})
 			return () => {
 				ignore = true
-				dispatch({type: 'RESET_GAME'})
 			}
 		},
-		[dispatch, tries]
+		[needsDeal, dispatch, tries]
 	)
 
-	// The round only lives in state, so the URL follows it instead of adding history
+	// The saved game decides the round, so the URL follows it instead of adding history
 	useEffect(
 		() => {
 			navigate(`/lunares/${level}`, {replace: true})
