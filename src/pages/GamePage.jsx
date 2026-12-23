@@ -1,4 +1,5 @@
 import {useContext, useEffect} from 'react'
+import {useNavigate} from 'react-router-dom'
 
 import divider from '../assets/images/lavender-divider.png'
 import {MoonCard} from '../components/MoonCard'
@@ -10,6 +11,7 @@ import {discardFour, drawHand, shuffleDeck} from '../utility/util'
 
 export const GamePage = () => {
 	const {state: {hand, level}, dispatch} = useContext(GameContext)
+	const navigate = useNavigate()
 
 	useEffect(
 		() => {
@@ -33,6 +35,14 @@ export const GamePage = () => {
 			}
 		},
 		[dispatch]
+	)
+
+	// The round only lives in state, so the URL follows it instead of adding history
+	useEffect(
+		() => {
+			navigate(`/lunares/${level}`, {replace: true})
+		},
+		[level, navigate]
 	)
 
 	const quote = level > 13 ? 'Thirteen moons are yours, child' : 'Choose your destiny, child'

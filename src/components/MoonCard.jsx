@@ -1,5 +1,4 @@
 import { useContext, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import React from 'react'
 
 import { GameContext } from '../store/GameContext'
@@ -15,7 +14,6 @@ export const MoonCard = ({ card }) => {
 
 	const { id, talent, terms, count, intervals } = mooncard
 
-	const navigate = useNavigate()
 
 	const handleFlip = () => {
 		// The creation preview can flip, but it never counts as a turn
@@ -30,12 +28,10 @@ export const MoonCard = ({ card }) => {
 		}
 		if (clicks === 3) {
 			setClicks(clicks + 1)
-			const nextLevel = level + 1
 			const nextHand = drawHand(deck)
-			dispatch({ type: 'SET_LEVEL', level: nextLevel })
+			dispatch({ type: 'SET_LEVEL', level: level + 1 })
 			dispatch({ type: 'SET_HAND', hand: nextHand })
 			dispatch({ type: 'SET_DECK', deck: discardFour(deck, nextHand) })
-			navigate(`/lunares/${nextLevel}`)
 		}
 	}
 
