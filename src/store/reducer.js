@@ -10,6 +10,8 @@ export const reducer = (state, action) => {
 			return { ...state, gameStarted: action.gameStarted }
 		case 'SET_LEVEL':
 			return { ...state, level: action.level }
+		case 'RESET_GAME':
+			return { ...state, gameStarted: false, deck: [], hand: [], level: 1 }
 		default:
 			return state
 	}

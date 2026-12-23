@@ -1,14 +1,13 @@
 import { useContext, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
-import React, { useEffect } from 'react'
+import React from 'react'
 
 import { GameContext } from '../store/GameContext'
-import { randomCover } from '../utility/util'
+import { discardFour, drawHand, randomCover } from '../utility/util'
 
 export const MoonCard = ({ card }) => {
-	const { state: { creationCard, gameStarted }, dispatch } = useContext(GameContext)
-	const [isFlipped, setFlipped] = useState(true)
+	const { state: { creationCard, deck, gameStarted, level }, dispatch } = useContext(GameContext)
+	const [isFlipped, setFlipped] = useState(!gameStarted)
 	const [clicks, setClicks] = useState(0)
 
 	const [nextClass, setNextClass] = useState('next hidden')
@@ -16,26 +15,12 @@ export const MoonCard = ({ card }) => {
 
 	const { id, talent, terms, count, intervals } = mooncard
 
-	let location = useLocation().pathname
 	const navigate = useNavigate()
-
-	useEffect(
-		() => {
-			if (gameStarted) {
-				setFlipped(false)
-			}
-		},
-		[gameStarted]
-	)
 
 	const handleFlip = () => {
 		// The creation preview can flip, but it never counts as a turn
 		if (!card && isFlipped) return
-		let level = location.split('/')[2]
 		setClicks(clicks + 1)
-		if (!level) {
-			level = 1
-		}
 		if (gameStarted && !isFlipped && clicks === 1) {
 			setFlipped(true)
 		}
@@ -45,9 +30,12 @@ export const MoonCard = ({ card }) => {
 		}
 		if (clicks === 3) {
 			setClicks(clicks + 1)
-			level++
-			dispatch({ type: 'SET_LEVEL', level: level })
-			navigate(`/lunares/${level}`)
+			const nextLevel = level + 1
+			const nextHand = drawHand(deck)
+			dispatch({ type: 'SET_LEVEL', level: nextLevel })
+			dispatch({ type: 'SET_HAND', hand: nextHand })
+			dispatch({ type: 'SET_DECK', deck: discardFour(deck, nextHand) })
+			navigate(`/lunares/${nextLevel}`)
 		}
 	}
 

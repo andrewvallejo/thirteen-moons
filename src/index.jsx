@@ -17,7 +17,7 @@ const initialState = {
 	deck: [],
 	hand: [],
 	quote: '',
-	level: 0
+	level: 1
 }
 
 const App = () => {

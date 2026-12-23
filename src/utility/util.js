@@ -16,11 +16,7 @@ export const shuffleDeck = (deck) => {
 }
 
 export const discardFour = (deck, cards) => {
-	return deck.filter((card) => {
-		const drawnCard = cards.map((card) => card)
-		const leftover = card !== drawnCard.code
-		return leftover
-	})
+	return deck.filter((card) => !cards.includes(card))
 }
 
 export const drawHand = (deck) => {
