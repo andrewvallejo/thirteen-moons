@@ -14,6 +14,12 @@
 		justify-self: center;
 		margin-block-end: auto;
 		width: 100%;
+		.retry {
+			@include cardFonts(terms);
+			&:hover {
+				color: $color-iv;
+			}
+		}
 	}
 	.levels {
 		@include flex(column, center);

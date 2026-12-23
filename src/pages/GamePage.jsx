@@ -1,4 +1,4 @@
-import {useContext, useEffect} from 'react'
+import {useContext, useEffect, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 
 import divider from '../assets/images/lavender-divider.png'
@@ -11,6 +11,8 @@ import {discardFour, drawHand, shuffleDeck} from '../utility/util'
 
 export const GamePage = () => {
 	const {state: {hand, level}, dispatch} = useContext(GameContext)
+	const [hasError, setError] = useState(false)
+	const [tries, setTries] = useState(1)
 	const navigate = useNavigate()
 
 	useEffect(
@@ -28,13 +30,14 @@ export const GamePage = () => {
 				})
 				.catch((error) => {
 					console.log(error)
+					if (!ignore) setError(true)
 				})
 			return () => {
 				ignore = true
 				dispatch({type: 'RESET_GAME'})
 			}
 		},
-		[dispatch]
+		[dispatch, tries]
 	)
 
 	// The round only lives in state, so the URL follows it instead of adding history
@@ -45,7 +48,14 @@ export const GamePage = () => {
 		[level, navigate]
 	)
 
-	const quote = level > 13 ? 'Thirteen moons are yours, child' : 'Choose your destiny, child'
+	const handleRetry = () => {
+		setError(false)
+		setTries(tries + 1)
+	}
+
+	let quote = 'Choose your destiny, child'
+	if (level > 13) quote = 'Thirteen moons are yours, child'
+	if (hasError) quote = 'The stars are not aligned, child'
 
 	const cards = hand.map((card) => <MoonCard key={card.id} card={card} />)
 
@@ -54,7 +64,10 @@ export const GamePage = () => {
 			<header className='game-header'>
 				<MoonMsgBar quote={quote} />
 			</header>
-			<section className='spread'>{cards}</section>
+			<section className='spread'>
+				{cards}
+				{hasError && <button className='retry' onClick={handleRetry}>Reload the cards</button>}
+			</section>
 			<footer className='levels'>
 				<img src={divider} alt='divider' className='divider' />
 				<MoonLevels />
