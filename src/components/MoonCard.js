@@ -29,6 +29,8 @@ export const MoonCard = ({ card }) => {
 	)
 
 	const handleFlip = () => {
+		// The creation preview can flip, but it never counts as a turn
+		if (!card && isFlipped) return
 		let level = location.split('/')[2]
 		setClicks(clicks + 1)
 		if (!level) {
