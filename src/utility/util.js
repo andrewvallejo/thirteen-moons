@@ -1,3 +1,18 @@
+export const talents = ['mind', 'spirit', 'wisdom', 'vitality']
+
+const isText = (text) => typeof text === 'string' && text.trim() !== ''
+
+// Checks a card from outside the game: the API, or a save that may have been changed
+export const isCard = (card) => {
+	if (![card?.id, card?.terms, card?.talent].every(isText)) return false
+	const intervals = card.intervals || card.Intervals || ''
+	return talents.includes(card.talent.toLowerCase()) && Number.isInteger(card.count) && typeof intervals === 'string'
+}
+
+export const isDeck = (cards) => {
+	return Array.isArray(cards) && cards.length === 52 && cards.every(isCard) && new Set(cards.map(({ id }) => id)).size === 52
+}
+
 // The API mixes "Mind" with "wisdom", and one card spells its key "Intervals"
 export const tidyCard = ({ Intervals, ...card }) => ({
 	...card,

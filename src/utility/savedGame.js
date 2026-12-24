@@ -1,4 +1,4 @@
-import { tidyCard } from './util'
+import { isCard, tidyCard } from './util'
 
 const key = 'thirteen-moons'
 const madeCardsKey = 'thirteen-moons-cards'
@@ -28,8 +28,6 @@ const isValid = ({ deck, hand, level }) => {
 	const isUnique = ids.every(Boolean) && new Set(ids).size === ids.length
 	return isUnique && ids.length === cardsLeft && hand.length === Math.min(4, cardsLeft)
 }
-
-const isCard = (card) => Boolean(card?.id && card.talent && card.terms && card.count)
 
 export const loadGame = () => {
 	const { deck, hand, level, kept, attempt } = read(key) || {}

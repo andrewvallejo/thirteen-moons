@@ -1,7 +1,8 @@
 import { useContext, useState } from 'react'
 
 import { GameContext } from '../store/GameContext'
-import { capitalize, sayInterval, talents } from '../utility/talents'
+import { capitalize, sayInterval } from '../utility/talents'
+import { talents } from '../utility/util'
 import { MoonCard } from './MoonCard'
 import { TalentMark } from './TalentMark'
 
@@ -18,6 +19,8 @@ export const CreationForm = ({ onCreate }) => {
 
 	const handleChange = (event) => {
 		const { name, value } = event.target
+		// "required" lets a line of spaces through
+		if (name === 'terms') event.target.setCustomValidity(value && !value.trim() ? 'Write your terms first' : '')
 		setCard({ ...card, [name]: name === 'count' ? Number(value) : value })
 	}
 

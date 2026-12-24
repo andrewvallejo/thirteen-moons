@@ -18,10 +18,8 @@ const covers = {
 	vitality: [saturnPandelum, handGem]
 }
 
-export const talents = Object.keys(covers)
-
 export const getCover = ({talent, count}) => {
-	const talentCovers = covers[talent] || covers.spirit
+	const talentCovers = covers[talent]
 	return talentCovers[(count || 0) % talentCovers.length]
 }
 
