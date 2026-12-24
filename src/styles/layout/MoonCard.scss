@@ -1,72 +1,132 @@
 .card {
-	@include center;
-	position: relative;
-	border-radius: $b-radius;
-	min-width: 15rem;
-	filter: drop-shadow(0 0 20px $color-black);
-	transition: filter 300ms ease-in;
-	&:hover {
-		filter: drop-shadow(0 0 30px $color-iv);
+	--ink: #{$color-amber};
+	@each $talent, $ink in $inks {
+		&.#{$talent} {
+			--ink: #{$ink};
+		}
 	}
+}
+
+.ghost {
+	position: fixed;
+	z-index: 5;
+	pointer-events: none;
+}
+
+.card {
+	display: block;
+	width: 100%;
+	aspect-ratio: 720 / 1218;
+	container-type: inline-size;
+	perspective: 1400px;
+	font-family: $font;
+	pointer-events: none;
+
 	.card-container {
+		display: block;
+		position: relative;
 		width: 100%;
+		height: 100%;
 		transform-style: preserve-3d;
-		transition: transform 1s cubic-bezier(0.175, 1.885, 0.32, 1.2752);
-		border-radius: $b-radius;
-		cursor: pointer;
-
-		div,
-		ul {
-			@include flex (column, space-around);
-			backface-visibility: hidden;
-			position: absolute;
-		}
-
-		.card-image {
-			box-shadow: 0 10px 30px -20px $color-iv;
-			border-radius: $b-radius;
-			transition: 1s;
-			transition-delay: 200ms;
-			z-index: -1;
-			pointer-events: none;
-
-			&:hover,
-			&:focus {
-				box-shadow: 0 0 2.5rem $color-iv;
-			}
-		}
-
-		.talent,
-		.mirrored {
-			@include cardFonts(talent);
-		}
-		.terms {
-			@include cardFonts(terms);
-		}
-		.count {
-			@include cardFonts(count);
-			&.hidden {
-				@include hidden(deep);
-			}
-		}
-		.next {
-			@include cardFonts(talent);
-			position: relative;
-			&.hidden {
-				@include hidden(deep);
-			}
-		}
-		.intervals {
-			@include cardFonts(terms);
-		}
-		.mirrored {
-			transform: scaleY(-1) scaleX(-1);
-		}
+		transition: transform 460ms $turn;
 	}
-	.back {
+	&.flipped .card-container {
 		transform: rotateY(180deg);
 	}
-	.flipped {
-		transform: rotateY(180deg) scale(1.1);
+
+	.front,
+	.back {
+		position: absolute;
+		inset: 0;
+		display: block;
+		border-radius: 5cqw;
+		/* Safari can draw the far side through the near one, so each side also hides itself halfway through the turn */
+		backface-visibility: hidden;
+		transition: visibility 0s 100ms;
+		box-shadow: 0 1.5cqw 5cqw hsl(280 40% 4% / 0.55);
+		overflow: hidden;
+	}
+	.front {
+		background: $color-stock;
+		color: var(--ink);
+	}
+	.back {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 13cqw 12cqw 9cqw;
+		background: var(--ink);
+		color: $color-stock;
+		text-align: left;
+		transform: rotateY(180deg);
+	}
+	&:not(.flipped) .back,
+	&.flipped .front {
+		visibility: hidden;
+	}
+
+	.card-image {
+		position: absolute;
+		inset: 0;
+		background: var(--ink);
+		mask: var(--cover) center / 100% 100%;
+	}
+	.back .card-image {
+		background: $color-stock;
+		opacity: 0.16;
+	}
+
+	.card-index {
+		position: absolute;
+		top: 9cqw;
+		left: 10cqw;
+		display: grid;
+		justify-items: center;
+		gap: 1.5cqw;
+		&:last-child {
+			inset: auto 10cqw 9cqw auto;
+			rotate: 180deg;
+		}
+		.count {
+			font-size: 19cqw;
+			font-weight: 600;
+			line-height: 0.85;
+			font-variant-numeric: lining-nums;
+		}
+		.talent-mark {
+			width: 10cqw;
+		}
+	}
+	.talent {
+		position: absolute;
+		bottom: 9cqw;
+		left: 11cqw;
+		font-size: 11cqw;
+		font-weight: 550;
+	}
+
+	.terms {
+		position: relative;
+		font-size: 11.5cqw;
+		font-weight: 600;
+		line-height: 1.12;
+		overflow-wrap: break-word;
+	}
+	.amount {
+		position: relative;
+		display: grid;
+		.count {
+			font-size: 50cqw;
+			font-weight: 550;
+			line-height: 0.8;
+			letter-spacing: -0.04em;
+			margin-left: -0.04em;
+			font-variant-numeric: lining-nums;
+		}
+		.intervals {
+			margin-top: 4cqw;
+			font-size: 11.5cqw;
+			font-weight: 600;
+		}
 	}
 }

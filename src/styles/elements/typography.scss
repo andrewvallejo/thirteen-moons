@@ -2,33 +2,15 @@
   Elements - Typography
 ========================================================================== */
 
-:is(h1, h2, h3, h4, h5, h6) {
-	@include fonts($fs-card-large, $fw-demi-bold, $color-i, $text-shadow-i, capitalize);
-}
-
 h1 {
-	@include fonts($fs-card-large, $fw-demi-bold, $color-i, $text-shadow-i, capitalize);
+	font-size: $fs-title;
+	font-weight: 500;
+	line-height: 0.86;
+	letter-spacing: -0.02em;
 }
 
 h2 {
-	@include fonts($fs-card-large, $fw-demi-bold, $color-i, $text-shadow-i,capitalize );
-}
-
-h3 {
-	@include fonts($fs-card-large, $fw-demi-bold, $color-i, $text-shadow-i,capitalize );
-}
-
-p {
-	@include fonts($fs-card-medium, $fw-regular, $color-i, $text-shadow-i,capitalize );
-}
-
-a {
-	@include fonts($fs-card-medium, $fw-demi-bold, $color-i, $text-shadow-i,capitalize );
-}
-
-button {
-	@include fonts( $fs-card-medium, $fw-demi-bold, $color-i, $text-shadow-i,capitalize );
-	&:hover {
-		color: $color-iv;
-	}
+	font-size: $fs-heading;
+	font-weight: 550;
+	line-height: 1.1;
 }

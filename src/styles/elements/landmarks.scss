@@ -2,15 +2,51 @@
   Elements - Landmarks
 ========================================================================== */
 body {
-	background: $color-iii $background-texture;
-	min-height: 100vh;
-	overflow: hidden;
+	background: $color-sky;
+	color: $color-text;
+	font-family: $font;
+	font-size: $fs-body;
 }
 
-main {
-	height: 100%;
+.button {
+	padding: 0.7rem 0;
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	color: $color-text;
+	font: 500 #{$fs-button}/1.2 $font;
+	text-align: left;
+	text-decoration: underline;
+	text-decoration-color: $color-line;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.35em;
+	cursor: pointer;
+	transition: text-decoration-color 100ms, background 100ms;
+
+	&:hover {
+		text-decoration-color: $color-amber;
+	}
+	&.primary {
+		padding: 0.8rem 1.4rem;
+		background: $color-amber;
+		color: $color-stock;
+		font-weight: 650;
+		text-decoration: none;
+		&:hover {
+			background: hsl(42, 96%, 66%);
+		}
+		&:active {
+			background: hsl(38, 84%, 50%);
+		}
+	}
 }
 
-button {
-	@include flex(column, center);
+p a {
+	color: $color-amber;
+	text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+	outline: 3px solid $color-text;
+	outline-offset: 4px;
 }

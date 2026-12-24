@@ -2,14 +2,23 @@
 Abstracts - Colors
 ========================================================================== */
 
-/* === Palette === */
-$color-i: hsla(177, 100%, 14%, 1);
-$color-ii: hsla(238, 16%, 55%, 1);
-$color-iii: hsla(323, 36%, 22%, 1);
-$color-iv: hsla(39, 92%, 57%, 1);
-$color-v: hsla(164, 100%, 93%, 1);
+/* === Night === */
+$color-sky: hsl(323, 38%, 12%);
+$color-shade: hsl(323, 30%, 19%);
+$color-line: hsl(323, 22%, 36%);
+$color-earth: hsl(177, 100%, 12%);
+$color-stock: hsl(280, 18%, 9%);
 
-/* === Nuetrals === */
-$color-white: hsla(0, 0%, 100%, 1);
-$color-black: hsla(0, 0%, 0%, 1);
-$color-grey: hsla(0, 0%, 50%, 1);
+/* === Light === */
+$color-moon: hsl(152, 22%, 89%);
+$color-text: hsl(164, 60%, 93%);
+$color-quiet: hsl(300, 14%, 74%);
+$color-amber: hsl(39, 92%, 57%);
+
+/* === Each talent's ink === */
+$inks: (
+	spirit: hsl(39, 92%, 57%),
+	wisdom: hsl(243, 62%, 82%),
+	mind: hsl(165, 50%, 70%),
+	vitality: hsl(14, 84%, 68%)
+);

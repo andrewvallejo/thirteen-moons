@@ -1,0 +1,140 @@
+.sky {
+	--moon: min(82vh, 50vw);
+	--moon-x: 20vw;
+	--moon-y: 50vh;
+	--earth-y: 73vh;
+	/* Where the thirteen moons start on her edge, and how far apart they are */
+	--level-start: -58deg;
+	--level-step: 9.66deg;
+	--level-gap: 1.9rem;
+	position: relative;
+	min-height: 100dvh;
+	overflow: clip;
+
+	&.home {
+		--moon-x: 24vw;
+		--earth-y: 86vh;
+	}
+	&.aside {
+		--moon-x: 1vw;
+		--earth-y: 104vh;
+	}
+
+	@include tall {
+		--moon: min(108vw, 50vh);
+		--moon-x: 50vw;
+		--moon-y: 14vh;
+		--earth-y: 66vh;
+		--level-start: 138deg;
+		--level-step: -8deg;
+		--level-gap: 1.35rem;
+		&.home {
+			--moon-x: 50vw;
+			--moon-y: 18vh;
+			--earth-y: 98vh;
+		}
+		&.opened {
+			--moon-y: -1vh;
+			--earth-y: 78vh;
+		}
+		&.aside {
+			--moon-x: 50vw;
+			--moon-y: -6vh;
+			--earth-y: 106vh;
+		}
+	}
+}
+
+.stars {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: $color-quiet;
+	opacity: 0.55;
+}
+
+.earth {
+	position: fixed;
+	left: 50%;
+	top: 0;
+	width: 240vmax;
+	height: 240vmax;
+	background: $color-earth $background-texture;
+	border: 2px solid $color-amber;
+	border-radius: 50%;
+	transform: translate(-42%, var(--earth-y));
+	transition: transform 800ms $settle;
+
+	@include tall {
+		transform: translate(-50%, var(--earth-y));
+	}
+}
+
+.moon-place {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: var(--moon);
+	height: var(--moon);
+	transform: translate(calc(var(--moon-x) - 50%), calc(var(--moon-y) - 50%));
+	transition: transform 800ms $settle;
+}
+
+.moon {
+	display: block;
+	width: 100%;
+	height: 100%;
+
+	.night {
+		fill: $color-shade;
+		use {
+			fill: $color-line;
+		}
+	}
+	.day {
+		fill: $color-moon;
+		use {
+			fill: $color-sky;
+		}
+	}
+	.limb {
+		fill: none;
+		stroke: $color-line;
+		stroke-width: 0.5;
+	}
+}
+
+.sky-nav {
+	position: absolute;
+	z-index: 3;
+	top: 1.5rem;
+	right: 2.5vw;
+	display: flex;
+	gap: 1.5rem;
+	@media (max-height: 500px) {
+		top: 0.25rem;
+	}
+
+	a {
+		padding-block: 0.6rem;
+		color: $color-quiet;
+		text-decoration: none;
+		&:hover,
+		&.active {
+			color: $color-text;
+		}
+	}
+	@include tall {
+		top: 0.4rem;
+		right: 0;
+		left: 0;
+		justify-content: space-between;
+		padding-inline: 0.75rem;
+		a {
+			padding: 0.5rem 0.75rem;
+			border-radius: 6px;
+			background: $color-sky;
+		}
+	}
+}

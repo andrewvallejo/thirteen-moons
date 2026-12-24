@@ -1,116 +1,168 @@
-/* ==========================================================================
-Pages - Creation | Components - DummyCard MoonMsgBar, CreationForm, Talents
-========================================================================== */
-
 .creation-page {
-	@include flex(column, center);
-	height: 100%;
-	.creation-header {
-		@include center;
-		height: 35vh;
-		width: 100%;
+	position: relative;
+	margin-left: 36vw;
+	padding: 11vh 4vw 4rem 0;
+
+	.made-note {
+		max-width: 36rem;
+		margin-top: 1.5rem;
 	}
-	.creation-section {
-		@include flex(row, space-evenly);
+	@include tall {
+		margin-left: 0;
+		padding: calc(var(--moon-y) + var(--moon) / 2 + 3rem) 1.5rem 4rem;
+	}
+}
+
+@mixin thumb {
+	appearance: none;
+	width: 1.7rem;
+	height: 1.7rem;
+	border: 0;
+	border-radius: 50%;
+	background: $color-amber;
+}
+
+.creation-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.5rem clamp(2rem, 4vw, 4.5rem);
+	margin-top: 2.2rem;
+
+	.card-section {
+		width: min(20rem, 34vh);
+		min-width: 15rem;
+	}
+	.card {
+		pointer-events: auto;
+	}
+	textarea {
 		width: 100%;
-		.creation-form {
-			@include flex(column, center);
-			@include cardFonts(form);
-			.label {
-				@include cardFonts(labels);
-			}
-			.choice {
-				@include cardFonts(labels);
-			}
-			.button {
-				@include cardFonts(button);
-			}
+		height: 52cqw;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-family: inherit;
+		letter-spacing: inherit;
+		resize: none;
+		caret-color: $color-sky;
+		&::placeholder {
+			color: inherit;
+			opacity: 0.62;
+		}
+		&:focus {
+			outline: none;
+			box-shadow: 0 3px 0 $color-stock;
+		}
+	}
 
-			input[type='text'] {
-				@include cardFonts(input);
-				-webkit-appearance: none;
-				appearance: none;
-				width: 17rem;
-				background: $color-iv;
-				border: 2px solid $color-ii;
-				border-radius: 25px;
-				text-align: center;
-				opacity: 0.7;
-				transition: 0.3s;
-				&:focus,
-				&:hover {
-					outline: none;
-					border: 2px solid $color-ii;
-					opacity: 1;
-				}
+	.controls {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: 1.7rem;
+		flex: 1 1 17rem;
+		max-width: 24rem;
+	}
+	.talents {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.25rem 1.5rem;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		legend {
+			margin-bottom: 0.4rem;
+			padding: 0;
+			color: $color-quiet;
+		}
+		label {
+			display: flex;
+			align-items: center;
+			gap: 0.7rem;
+			padding-block: 0.55rem;
+			border-bottom: 2px solid transparent;
+			color: var(--ink);
+			font-size: $fs-button;
+			cursor: pointer;
+			&:has(:checked) {
+				border-color: var(--ink);
 			}
-
-			select {
-				@include cardFonts(select);
-				-webkit-appearance: none;
-				appearance: none;
-				border: 2px solid $color-ii;
-				border-radius: 25px;
-				padding-inline: .5rem;
-				text-align: center;
-				background: $color-iv;
-				min-width: 17rem;
-				opacity: .7;
-				transition: 0.3s;
-				&:hover {
-					opacity: 1;
-					cursor: pointer;
-				}
-				option {
-					@include cardFonts(option);
-					@include flex(row, center);
-					font-family: 'Stylish';
-					text-align: center;
-					background-color: $color-i;
-				}
-			}
-			.slider {
-				-webkit-appearance: none;
-				appearance: none;
-				min-width: 17rem;
-				background: $color-iv;
-				border-radius: 25px;
-				opacity: .7;
-				border: 2px solid $color-ii;
-				transition: opacity 200ms;
-				&:hover {
-					opacity: 1;
-				}
-
-				&::-moz-range-thumb {
-					-webkit-appearance: none;
-					appearance: none;
-					width: 2rem;
-					height: 2rem;
-					border-radius: 0 0 25% 25%;
-					background: $color-ii;
-					border: 2px solid $color-v;
-					cursor: pointer;
-					transition: filter 200ms;
-					&:hover {
-						filter: drop-shadow(0 0 2px $color-v);
-					}
-				}
+			&:has(:focus-visible) {
+				outline: 3px solid $color-text;
+				outline-offset: 4px;
 			}
 		}
+		input {
+			@include hidden;
+		}
+		.talent-mark {
+			width: 1.6rem;
+		}
+		@each $talent, $ink in $inks {
+			.#{$talent} {
+				--ink: #{$ink};
+			}
+		}
+	}
+	@include tall {
+		display: grid;
+		grid-template-columns: 1fr minmax(8rem, 0.62fr);
+		gap: 1.5rem;
+		margin-top: 1.4rem;
 		.card-section {
-			@include center;
-
-			height: 26rem;
-
-			.card {
-				margin-block-end: auto;
+			width: 100%;
+			min-width: 0;
+			max-width: 18rem;
+		}
+		.controls {
+			display: contents;
+			> * {
+				grid-column: 1 / -1;
+				justify-self: start;
 			}
 		}
-
-		.rulebook {
-			visibility: hidden;
-			width: 30%;
+		.controls .talents {
+			grid-column: 2;
+			grid-template-columns: 1fr;
+			align-content: start;
 		}
+	}
+	.choice {
+		display: grid;
+		gap: 0.5rem;
+		width: 100%;
+		span {
+			color: $color-quiet;
+		}
+	}
+	.slider {
+		width: 100%;
+		height: 2.5rem;
+		margin: 0;
+		appearance: none;
+		background: linear-gradient($color-line, $color-line) center / 100% 3px no-repeat;
+		cursor: pointer;
+		&::-webkit-slider-thumb {
+			@include thumb;
+		}
+		&::-moz-range-thumb {
+			@include thumb;
+		}
+	}
+	select {
+		width: 100%;
+		padding: 0.7rem 2.6rem 0.7rem 0.9rem;
+		appearance: none;
+		border: 2px solid $color-line;
+		border-radius: 6px;
+		background: $color-sky $chevron right 0.9rem center / 0.9rem no-repeat;
+		color: $color-text;
+		font-family: $font;
+		font-size: $fs-button;
+	}
+	.replaces {
+		color: $color-amber;
 	}
 }

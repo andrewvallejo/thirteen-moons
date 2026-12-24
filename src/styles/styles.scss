@@ -2,20 +2,14 @@
 l - Abstracts | Global Variables
 ========================================================================== */
 @import './abstracts/colors';
-@import './abstracts/keyframes';
 @import './abstracts/misc';
 @import './abstracts/typography';
 
 /* ==========================================================================
 ll - Base | Mixins
 ========================================================================== */
-@import './base/a11ylist';
-@import './base/flexbox';
-@import './base/grid';
 @import './base/hidden';
-@import './base/mediaqueries';
-@import './base/misc';
-@import './base/typography';
+@import './base/screens';
 
 /* ==========================================================================
 lll - Elements | Defaults & Semantic Elements
@@ -27,13 +21,15 @@ lll - Elements | Defaults & Semantic Elements
 /* ==========================================================================
 lV - Layout | Component specific
 ========================================================================== */
-@import './layout/MoonCard.scss';
-@import './layout/MoonMsgBar.scss';
-@import './layout/Rulebook.scss';
+@import './layout/Sky';
+@import './layout/MoonCard';
+@import './layout/MoonLevels';
+@import './layout/MoonMsgBar';
 
 /* ==========================================================================
 V - Pages | Main stylesheets
 ========================================================================== */
-@import './pages/CreationPage.scss';
-@import './pages/HomePage.scss';
-@import './pages/GamePage.scss';
+@import './pages/HomePage';
+@import './pages/GamePage';
+@import './pages/CreationPage';
+@import './pages/CollectionPage';

@@ -1,0 +1,10 @@
+/* ==========================================================================
+  Base - Screens
+========================================================================== */
+
+/* The moon sits above the cards on tall screens, and beside them on wide ones */
+@mixin tall {
+	@media (orientation: portrait), (max-width: 700px) {
+		@content;
+	}
+}

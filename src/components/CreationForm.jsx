@@ -1,89 +1,75 @@
-import React, { useContext } from 'react'
-import { Link } from 'react-router-dom'
+import { useContext, useState } from 'react'
+
 import { GameContext } from '../store/GameContext'
+import { capitalize, sayInterval, talents } from '../utility/talents'
+import { MoonCard } from './MoonCard'
+import { TalentMark } from './TalentMark'
 
-const initialState = {
-	id: '',
-	talent: '',
-	terms: '',
-	count: '',
-	intervals: ''
-}
+const intervals = ['minutes', 'repetitions', 'counts', 'pages', 'chapters', 'articles', 'miles', 'reps of 10', 'ounces']
 
-export const CreationForm = () => {
-	const { dispatch, state } = useContext(GameContext)
+const initialCard = { talent: 'spirit', count: 7, terms: '', intervals: 'minutes' }
+
+// The card is the form: you write on it, and the controls beside it change its ink, number and interval
+export const CreationForm = ({ onCreate }) => {
+	const { state: { madeCards } } = useContext(GameContext)
+	const [card, setCard] = useState(initialCard)
+	const id = card.talent[0] + card.count
+	const replaced = madeCards.find((made) => made.id === id)
 
 	const handleChange = (event) => {
-		const { value, id } = event.target
-		initialState[id] = value
-		dispatch({ type: 'SET_CREATION_CARD', creationCard: initialState })
+		const { name, value } = event.target
+		setCard({ ...card, [name]: name === 'count' ? Number(value) : value })
+	}
+
+	const handleSubmit = (event) => {
+		event.preventDefault()
+		onCreate({ ...card, id, terms: card.terms.trim() })
 	}
 
 	return (
-		<form className='creation-form'>
-			<label className='choice' htmlFor='talent'>
-				Choose a talent
-			</label>
-			<select className='talents' id='talent' value={state.talent} onChange={handleChange}>
-				<option hidden> Talents </option>
-				<option name='mind'>Mind</option>
-				<option name='spirit'>Spirit</option>
-				<option name='wisdom'>Wisdom</option>
-				<option name='vitality'>Vitality</option>
-			</select>
-
-			<label className='choice' htmlFor='count'>
-				Choose a number between 1 and 13.
-			</label>
-			<input
-				className='slider'
-				id='count'
-				type='range'
-				name='count'
-				min='1'
-				max='13'
-				value={state.count}
-				onChange={handleChange}
-			/>
-
-			<label className='choice' htmlFor='terms'>
-				Write your terms.
-			</label>
-			<input
-				className='terms '
-				id='terms'
-				type='text'
-				name='terms'
-				placeholder='Enter your challenge here'
-				value={state.terms}
-				onChange={handleChange}
-				autoComplete='off'
-			/>
-
-			<label className='choice' htmlFor='intervals'>
-				Choose an interval.
-			</label>
-			<select className='intervals ' id='intervals' value={state.intervals} onChange={handleChange}>
-				<option hidden> Intervals </option>
-				<option name='minutes'>minutes</option>
-				<option name='repetition'>repetitions</option>
-				<option name='counts'>counts</option>
-				<option name='pages'>pages</option>
-				<option name='chapter'>chapters</option>
-				<option name='articles'>articles</option>
-				<option name='miles'>miles</option>
-				<option name='reps-of-ten'>reps of 10</option>
-				<option name='ounces'>ounces</option>
-			</select>
-			<button className='create button' type='submit' onClick={handleChange}>
-				Create a moon card
-			</button>
-			<Link className='start button' to='/lunares'>
-				I'm content
-			</Link>
-			<Link className='view-collection button' to='/collection'>
-				See your collection
-			</Link>
+		<form className='creation-form' onSubmit={handleSubmit}>
+			<div className='card-section'>
+				<MoonCard card={card} isFlipped>
+					<textarea
+						className='terms'
+						name='terms'
+						aria-label='Write your terms'
+						placeholder='Write your terms here'
+						maxLength='70'
+						required
+						value={card.terms}
+						onChange={handleChange}
+					/>
+					<span className='amount'>
+						<span className='count'>{card.count}</span>
+						<span className='intervals'>{sayInterval(card)}</span>
+					</span>
+				</MoonCard>
+			</div>
+			<div className='controls'>
+				<fieldset className='talents'>
+					<legend>Talent</legend>
+					{talents.map((talent) => (
+						<label key={talent} className={talent}>
+							<input type='radio' name='talent' value={talent} checked={card.talent === talent} onChange={handleChange} />
+							<TalentMark talent={talent} />
+							{capitalize(talent)}
+						</label>
+					))}
+				</fieldset>
+				<label className='choice'>
+					<span>Number, 1 to 13</span>
+					<input className='slider' name='count' type='range' min='1' max='13' value={card.count} onChange={handleChange} />
+				</label>
+				<label className='choice'>
+					<span>Interval</span>
+					<select name='intervals' value={card.intervals} onChange={handleChange}>
+						{intervals.map((interval) => <option key={interval}>{interval}</option>)}
+					</select>
+				</label>
+				<button className='button primary' type='submit'>Create this card</button>
+				{replaced && <p className='replaces'>You already made a {capitalize(card.talent)} {card.count}. This one replaces it.</p>}
+			</div>
 		</form>
 	)
 }

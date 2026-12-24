@@ -1,14 +1,9 @@
 import axios from 'axios'
+import { tidyCard } from '../utility/util'
+
+const url = 'https://moon-cards-api.vercel.app/cards'
 
 export const fetchDeck = async () => {
-	let config = {
-		method: 'get',
-		url: 'https://moon-cards-api.vercel.app/cards',
-		timeout: 10000,
-		headers: {
-			'Content-Type': 'application/json'
-		}
-	}
-	const response = await axios(config)
-	return response.data
+	const response = await axios.get(url, { timeout: 10000 })
+	return response.data.map(tidyCard)
 }

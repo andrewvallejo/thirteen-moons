@@ -1,21 +1,61 @@
-.card-collection {
-	@include flex(column, center);
-	height: 100%;
-	.message-bar {
-		position: absolute;
-		top: 2.5%;
+.collection-page {
+	position: relative;
+	margin-left: 36vw;
+	padding: 11vh 4vw 5rem 0;
+
+	section {
+		margin-top: 3rem;
 	}
-	.card-containers {
-		@include grid(desktop);
-		max-width: 100%;
-		overflow-x: scroll;
-		height: 80%;
-		.inner-card {
-			width: clamp(10rem, 40vw, 15rem);
-		}
+	h2 + p {
+		margin-top: 0.5rem;
+		max-width: 38rem;
+		color: $color-quiet;
 	}
-	.back-button {
-		@extend button;
-		transform: scale(2);
+	@include tall {
+		margin-left: 0;
+		padding: calc(var(--moon-y) + var(--moon) / 2 + 3rem) 1.5rem 4rem;
+	}
+}
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+	gap: 1.5rem 1.25rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	@include tall {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	button {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: none;
+		cursor: pointer;
+	}
+	.remove {
+		width: auto;
+		margin-top: 0.4rem;
+		padding-block: 0.4rem;
+		color: $color-quiet;
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+}
+
+.error-page {
+	position: relative;
+	display: grid;
+	align-content: center;
+	justify-items: start;
+	gap: 2rem;
+	min-height: 100dvh;
+	margin-left: 48vw;
+	padding: 2rem;
+	@include tall {
+		margin-left: 0;
 	}
 }

@@ -1,18 +1,10 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 
-import { MoonMsgBar } from '../MoonMsgBar'
+import { MoonMsgBar } from '../components/MoonMsgBar'
 
-export const ErrorPage = () => {
-	return (
-		<section className='error-page'>
-			<MoonMsgBar />
-			<article className='error-field'>
-				<h2> You have found yourself going the wrong way</h2>
-				<Link to='/'>
-					<button className='error-button'>Return</button>
-				</Link>
-			</article>
-		</section>
-	)
-}
+export const ErrorPage = () => (
+	<main className='error-page'>
+		<MoonMsgBar quote='You have found yourself going the wrong way' />
+		<Link className='button primary' to='/'>Return</Link>
+	</main>
+)

@@ -1,44 +1,170 @@
 .game-page {
-	@include flex(column, space-between);
-	height: 100vh;
-	padding-block: 1rem;
+	position: absolute;
+	inset: 0;
+	overflow: clip;
 
 	.game-header {
-		@include center;
-		width: 100%;
+		position: absolute;
+		top: max(11vh, 3.25rem);
+		left: 51.5vw;
+		right: 2.5vw;
+		@include tall {
+			top: calc(var(--moon-y) + var(--moon) / 2 + 2.45rem);
+			left: 1rem;
+			right: 1rem;
+			text-align: center;
+			transition: top 800ms $settle;
+		}
 	}
 	.spread {
-		@include flex(row, space-around);
-		height: 15vh;
-		align-self: center;
-		justify-self: center;
-		margin-block-end: auto;
-		width: 100%;
-		.retry {
-			@include cardFonts(terms);
-			&:hover {
-				color: $color-iv;
+		position: absolute;
+		top: 25vh;
+		right: 2.5vw;
+		bottom: 0;
+		left: 51.5vw;
+		container-type: size;
+		outline: none;
+		@include tall {
+			top: 30vh;
+			right: 0;
+			left: 0;
+		}
+	}
+}
+
+/* Each seat holds a card at the size it opens to, and shrinks it while it waits in the hand */
+.seat {
+	--width: min(41cqw, 46cqh);
+	--x: calc(var(--seat) * var(--width) * 0.56);
+	--y: calc(50cqh + var(--seat) * var(--seat) * 0.9cqh);
+	--tilt: calc(var(--seat) * 4deg);
+	--size: 0.76;
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: var(--width);
+	margin-left: calc(var(--width) / -2);
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: none;
+	cursor: pointer;
+	transform: translate(var(--x), calc(var(--y) - 50%)) rotate(var(--tilt)) scale(var(--size));
+	transition: transform 420ms $settle;
+	animation: deal 520ms $settle backwards;
+	animation-delay: calc(180ms + (var(--seat) + 1.5) * 70ms);
+
+	&:not(.opened, :disabled):is(:hover, :focus-visible) {
+		--y: calc(46cqh + var(--seat) * var(--seat) * 0.9cqh);
+	}
+	&.opened {
+		--x: calc(-50cqw + var(--width) / 2);
+		--y: 43cqh;
+		--tilt: 0deg;
+		--size: 1;
+		z-index: 2;
+	}
+	&.tucked {
+		--x: calc(6cqw + var(--tuck) * 15cqw);
+		--y: 84cqh;
+		--tilt: calc((var(--tuck) - 1) * 5deg);
+		--size: 0.42;
+		&:not(:disabled):is(:hover, :focus-visible) {
+			--y: 81cqh;
+		}
+	}
+	.attempting &.tucked {
+		--y: 125cqh;
+	}
+
+	@include tall {
+		--width: min(60cqw, 36cqh);
+		--x: calc(var(--seat) * min(var(--width) * 0.38, 23cqw));
+		--y: calc(62cqh + var(--seat) * var(--seat) * 1cqh);
+		--size: 0.62;
+		&:not(.opened, :disabled):is(:hover, :focus-visible) {
+			--y: calc(60cqh + var(--seat) * var(--seat) * 1cqh);
+		}
+		&.opened {
+			--x: 0px;
+			--y: 39.5cqh;
+		}
+		&.tucked {
+			--x: calc((var(--tuck) - 1) * 30cqw);
+			--y: 101cqh;
+			&:not(:disabled):is(:hover, :focus-visible) {
+				--y: 99cqh;
 			}
 		}
 	}
-	.levels {
-		@include flex(column, center);
-		width: 100%;
+}
 
-		.divider {
-			width: 95%;
-			height: .75rem;
-		}
-		.moon-levels {
-			@include flex(row, space-around);
-			width: 100%;
-			height: 10vh;
-			.moon {
-				filter: grayscale(0);
-				&.disabled {
-					filter: grayscale(0.8);
-				}
-			}
-		}
+.choices {
+	position: absolute;
+	top: 26cqh;
+	left: calc(min(41cqw, 46cqh) + 6cqw);
+	display: grid;
+	justify-items: start;
+	gap: 0.6rem;
+	animation: appear 240ms $settle 160ms backwards;
+
+	@include tall {
+		top: 72.5cqh;
+		left: 0;
+		right: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+	}
+}
+
+.retry {
+	position: absolute;
+	top: 20cqh;
+	left: 0;
+	@include tall {
+		top: 45cqh;
+		left: 50%;
+		translate: -50%;
+	}
+}
+
+.kept-hand {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.kept-seat {
+	--width: min(25cqw, 34cqh);
+	--arc: 0.32cqh;
+	position: absolute;
+	top: 34cqh;
+	left: 50%;
+	width: var(--width);
+	margin-left: calc(var(--width) / -2);
+	transform: translate(calc(var(--seat) * 5.4cqw), calc(var(--seat) * var(--seat) * var(--arc))) rotate(calc(var(--seat) * 2.4deg));
+	animation: deal 620ms $settle backwards;
+	animation-delay: calc(300ms + (var(--seat) + 6) * 45ms);
+	@include tall {
+		--width: min(25cqw, 19cqh);
+		--arc: 0.2cqh;
+		top: 35cqh;
+	}
+}
+.tally {
+	position: absolute;
+	top: 4cqh;
+	left: 0;
+	display: grid;
+	gap: 0.6rem;
+	font-size: $fs-button;
+	@include tall {
+		top: 80cqh;
+		gap: 0.2rem;
+		right: 1.5rem;
+		left: 1.5rem;
+		justify-items: center;
+		text-align: center;
 	}
 }
