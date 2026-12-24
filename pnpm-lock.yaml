@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/texturina':
+        specifier: ^5.3.1
+        version: 5.3.1
       axios:
         specifier: ^1.23.0
         version: 1.23.0
@@ -32,6 +35,9 @@ importers:
         version: 8.4.5(sass@1.109.0)
 
 packages:
+
+  '@fontsource-variable/texturina@5.3.1':
+    resolution: {integrity: sha512-w1NrE62G8nqsRkZ293JC8uH7XG2t7zX3anSh2Bi517WZt4Z3IHQ/tDQBSkUnkHxyIYOhEBOSdWpzo9Vq/nVLbA==}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -559,6 +565,8 @@ packages:
         optional: true
 
 snapshots:
+
+  '@fontsource-variable/texturina@5.3.1': {}
 
   '@oxc-project/types@0.163.0': {}
 
